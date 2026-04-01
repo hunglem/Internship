@@ -1,0 +1,146 @@
+# 🧪 PHP OOP Test
+
+## Time Limit
+
+90 minutes
+
+---
+
+## Problem: Order Management System
+
+You are required to build a simple Order Management System using **Object-Oriented Programming (OOP) in PHP**.
+
+---
+
+## Requirements
+
+### 1. Product Class
+
+Create a class `Product` with the following properties:
+
+* `id`
+* `name`
+* `price`
+
+Requirements:
+
+* All properties must be **private**
+* Provide **getter methods**
+* Use a **constructor** to initialize values
+
+---
+
+### 2. OrderItem Class
+
+Create a class `OrderItem` representing a product in an order.
+
+Properties:
+
+* `Product $product`
+* `int $quantity`
+
+Methods:
+
+* `getTotalPrice()` → returns total price of the item (price × quantity)
+
+---
+
+### 3. Order Class
+
+Create a class `Order` with:
+
+Properties:
+
+* `id`
+* `items` (array of `OrderItem`)
+* `discount` (default = 0)
+
+Methods:
+
+* `addItem(OrderItem $item)`
+* `getSubtotal()` → sum of all items
+* `getDiscountAmount()`
+* `getTotal()` → subtotal - discount
+
+---
+
+### 4. Discount Interface
+
+Create an interface:
+
+```php
+interface DiscountInterface {
+    public function calculateDiscount(float $amount): float;
+}
+```
+
+---
+
+### 5. Discount Implementations
+
+Create two classes that implement `DiscountInterface`:
+
+1. `PercentageDiscount`
+
+   * Example: 10% discount
+
+2. `FixedDiscount`
+
+   * Example: subtract a fixed amount (e.g., 50)
+
+---
+
+### 6. Apply Discount to Order
+
+* The `Order` class must accept a `DiscountInterface`
+* Use it to calculate discount dynamically
+
+---
+
+## Expected Example
+
+```php
+$product1 = new Product(1, 'iPhone', 1000);
+$product2 = new Product(2, 'Mouse', 100);
+
+$order = new Order(1);
+$order->addItem(new OrderItem($product1, 1));
+$order->addItem(new OrderItem($product2, 2));
+
+$order->setDiscount(new PercentageDiscount(10));
+
+echo $order->getTotal(); // Expected: 1080
+```
+
+---
+
+## Bonus (Optional)
+
+* Validate quantity must be greater than 0
+* Implement method `removeItem(Product $product)`
+* Print order summary in readable format
+
+---
+
+## Evaluation Criteria
+
+* Correct use of OOP (class, object, encapsulation)
+* Use of interface
+* Code structure and readability
+* Correct calculation logic
+
+---
+
+## Restrictions
+
+* Do NOT use AI
+* Do NOT use any framework (Laravel, Symfony, etc.)
+* Do NOT use global variables
+* Keep code clean and organized
+
+---
+
+## Submission
+
+* Submit all PHP files
+* Include a sample script (`index.php`) to demonstrate your solution
